@@ -24,7 +24,7 @@ jobs:
       - name: Настроить pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11.28.5
 
       - name: Настроить Node
         uses: actions/setup-node@v4
