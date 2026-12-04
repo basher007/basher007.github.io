@@ -14,6 +14,7 @@ export type Site = {
   cityIn: string;
   hours: string;
   geo: { lat: number; lon: number };
+  hero?: string;
   founded: number;
   about: string[];
   advantages: { intro: string; items: { title: string; text: string }[] };

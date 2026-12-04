@@ -1,5 +1,6 @@
 import categoriesRaw from '../data/categories.json';
 import curationRaw from '../data/photos.json';
+import siteData from '../data/site.json';
 
 export type Category = {
   id: string;
@@ -105,10 +106,14 @@ export function countOf(categoryId: string): number {
   return byCat.get(categoryId)?.length ?? 0;
 }
 
+const heroFile = (siteData as { hero?: string }).hero;
+
 export const heroPhoto: Photo =
+  (heroFile && photos.find((p) => p.file === heroFile)) ||
   photosOf('kitchens').find(
     (p) => p.featured && p.width / p.height >= 1.35 && p.width >= 1200,
-  ) ?? photosOf('kitchens')[0];
+  ) ||
+  photosOf('kitchens')[0];
 
 export const featuredPhotos: Photo[] = photos.filter((p) => p.featured);
 
