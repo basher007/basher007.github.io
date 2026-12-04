@@ -8,6 +8,7 @@ export type Category = {
   title: string;
   short: string;
   cta: string;
+  cover?: string;
   description: string;
 };
 
@@ -95,6 +96,11 @@ export function featuredOf(categoryId: string): Photo[] {
 }
 
 export function coverOf(categoryId: string, exclude?: Photo): Photo | undefined {
+  const explicit = (categories.find((c) => c.id === categoryId) as { cover?: string } | undefined)?.cover;
+  if (explicit) {
+    const picked = photos.find((p) => p.file === explicit);
+    if (picked) return picked;
+  }
   const list = photosOf(categoryId).filter((p) => p !== exclude);
   const landscape = list.find(
     (p) => p.featured && p.width / p.height >= 1.2 && p.width >= 1000,
