@@ -114,12 +114,22 @@ export function countOf(categoryId: string): number {
 
 const heroFile = (siteData as { hero?: string }).hero;
 
-export const heroPhoto: Photo =
-  (heroFile && photos.find((p) => p.file === heroFile)) ||
-  photosOf('kitchens').find(
-    (p) => p.featured && p.width / p.height >= 1.35 && p.width >= 1200,
-  ) ||
-  photosOf('kitchens')[0];
+const assetImages = import.meta.glob('../assets/*.jpg', {
+  eager: true,
+  import: 'default',
+}) as Record<string, any>;
+
+/** Главное фото: кадр из витрины ("kitchens/файл.jpg") или файл из src/assets. */
+export const heroPhoto: Photo | undefined =
+  heroFile && heroFile.includes('/') ? photos.find((p) => p.file === heroFile) : undefined;
+
+export const heroImage: any =
+  heroPhoto?.img ||
+  (heroFile ? assetImages[`../assets/${heroFile}`] : undefined) ||
+  photosOf('kitchens').find((p) => p.featured && p.width / p.height >= 1.35 && p.width >= 1200)?.img ||
+  photosOf('kitchens')[0].img;
+
+export const heroAlt = 'Кухни и корпусная мебель на КМВ — мастерская «МВ Мебель»';
 
 export const featuredPhotos: Photo[] = photos.filter((p) => p.featured);
 

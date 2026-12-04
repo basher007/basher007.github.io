@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import workshop from '../assets/workshop.jpg';
-import { categories, coverOf, countOf, heroPhoto, totalPhotos } from '../lib/photos';
+import { categories, coverOf, countOf, heroAlt, heroImage, heroPhoto, totalPhotos } from '../lib/photos';
 import { site, primaryPhone } from '../lib/site';
 import { photosWord } from '../lib/format';
 
@@ -16,7 +16,7 @@ const cards = categories.map((category) => ({
 
 const origin = Astro.site ?? new URL(Astro.url.origin);
 const og = await getImage({
-  src: heroPhoto.img,
+  src: heroImage,
   width: 1200,
   height: 630,
   fit: 'cover',
@@ -63,9 +63,9 @@ const jsonLd = {
   <section class="hero">
     <div class="hero__media">
       <Image
-        src={heroPhoto.img}
-        alt={`Кухня, изготовленная по индивидуальному проекту в ${site.cityIn}`}
-        widths={[640, 960, 1280, 1600]}
+        src={heroImage}
+        alt={heroAlt}
+        widths={[640, 960, 1280, 1920]}
         sizes="100vw"
         format="webp"
         quality={70}
