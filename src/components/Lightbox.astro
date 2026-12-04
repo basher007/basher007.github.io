@@ -1,0 +1,22 @@
+<dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+  <div class="lightbox__inner">
+    <button class="lightbox__button lightbox__close" type="button" data-lightbox-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="" width="1600" height="1200" decoding="async" />
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+
+    <div class="lightbox__controls">
+      <button class="lightbox__button" type="button" data-lightbox-prev aria-label="Предыдущая фотография">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span class="lightbox__counter" aria-live="polite"></span>
+      <button class="lightbox__button" type="button" data-lightbox-next aria-label="Следующая фотография">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+</dialog>

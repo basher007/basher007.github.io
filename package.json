@@ -1,0 +1,19 @@
+{
+  "name": "mvmebel-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Сайт мебельной мастерской «МВ Мебель» (Минеральные Воды) — статическая сборка на Astro",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

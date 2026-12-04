@@ -1,0 +1,43 @@
+---
+import { site } from '../lib/site';
+import { categories } from '../lib/photos';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <h2>{site.name}</h2>
+        <p>{site.tagline} на {site.region}. Корпусная мебель по индивидуальным проектам с {site.founded} года.</p>
+      </div>
+
+      <div>
+        <h2>Работы</h2>
+        <ul>
+          {categories.map((c) => (
+            <li><a href={`/albums/${c.slug}/`}>{c.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2>Контакты</h2>
+        <ul>
+          <li>{site.address}</li>
+          {site.phones.map((p) => (
+            <li><a href={`tel:${p.href}`}>{p.display}</a></li>
+          ))}
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© {year} {site.name}. Все права защищены.</span>
+      <span>Сайт обновлён в {year} году</span>
+    </div>
+  </div>
+</footer>

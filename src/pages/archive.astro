@@ -1,0 +1,79 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { categories, coverOf, photosOf, totalPhotos } from '../lib/photos';
+import { site } from '../lib/site';
+import { photosWord } from '../lib/format';
+
+const groups = categories.map((category) => ({
+  category,
+  photos: photosOf(category.id),
+}));
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const og = await getImage({
+  src: coverOf('kitchens')!.img,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+  quality: 78,
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Все работы мастерской',
+  description: `Архив работ ${site.name}: ${photosWord(totalPhotos)} корпусной мебели и кухонь.`,
+  url: new URL('/archive/', origin).href,
+  image: new URL(og.src, origin).href,
+};
+---
+
+<Base
+  title="Все работы"
+  description={`Архив работ мастерской ${site.name}: ${photosWord(totalPhotos)} корпусной мебели, кухонь, шкафов и столов, изготовленных по индивидуальным заказам в ${site.cityIn}.`}
+  path="/archive/"
+  ogImage={og.src}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <div class="page-head">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumbs">
+          <li><a href="/">Главная</a></li>
+          <li aria-current="page">Все работы</li>
+        </ol>
+      </nav>
+
+      <h1>Все работы</h1>
+      <p class="lead">
+        Полный архив: {photosWord(totalPhotos)} изделий, сделанных в нашем цеху по индивидуальным
+        заказам. Нажмите на снимок, чтобы открыть его крупно.
+      </p>
+
+      <nav class="button-row" aria-label="Разделы архива">
+        {categories.map((c) => (
+          <a class="button button--ghost" href={`#${c.slug}`}>{c.title}</a>
+        ))}
+      </nav>
+    </div>
+
+    {groups.map(({ category, photos }) => (
+      <section class="group" id={category.slug}>
+        <div class="group__head">
+          <h2>{category.title}</h2>
+          <span class="group__count">{photosWord(photos.length)}</span>
+        </div>
+        <p class="muted">{category.description}</p>
+        <PhotoGrid photos={photos} variant="dense" label={`${category.title}: все работы`} />
+        <p>
+          <a class="more-link" href={`/albums/${category.slug}/`}>
+            Избранные работы «{category.title}» →
+          </a>
+        </p>
+      </section>
+    ))}
+  </div>
+</Base>

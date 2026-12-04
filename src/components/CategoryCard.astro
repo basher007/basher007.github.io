@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { Category, Photo } from '../lib/photos';
+
+interface Props {
+  category: Category;
+  cover: Photo;
+  count: number;
+  priority?: boolean;
+}
+
+const { category, cover, count, priority = false } = Astro.props;
+---
+
+<a class="card" href={`/albums/${category.slug}/`}>
+  <div class="card__media">
+    <Image
+      src={cover.img}
+      alt={`${category.title} — пример работы`}
+      widths={[320, 480, 640]}
+      sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 320px"
+      format="webp"
+      quality={72}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">{category.title}</h3>
+    <span class="card__count">{count} фото</span>
+  </div>
+</a>

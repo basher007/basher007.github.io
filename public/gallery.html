@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Галерея переехала — МВ Мебель</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/archive/" />
+    <meta http-equiv="refresh" content="0; url=/archive/" />
+    <script>
+      // Старые ссылки вида gallery.html#kitchens → /albums/kitchens/
+      var map = {
+        kitchens: 'kitchens',
+        coupe: 'coupe',
+        wall_units: 'wall-units',
+        various: 'various',
+        bedrooms: 'bedrooms',
+        children: 'children',
+        comp_tables: 'comp-tables',
+        office: 'office',
+        trade_equip: 'trade-equip',
+      };
+      var key = (location.hash || '').replace('#', '');
+      var slug = map[key];
+      location.replace(slug ? '/albums/' + slug + '/' : '/archive/');
+    </script>
+  </head>
+  <body>
+    <p>Галерея переехала. <a href="/archive/">Все работы</a> · <a href="/">На главную</a></p>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Photo } from '../lib/photos';
+
+interface Props {
+  photos: Photo[];
+  variant?: 'wide' | 'dense';
+  priority?: number;
+  label?: string;
+}
+
+const { photos, variant = 'dense', priority = 0, label } = Astro.props;
+
+const sizes =
+  variant === 'wide'
+    ? '(max-width: 560px) 92vw, (max-width: 900px) 46vw, (max-width: 1240px) 31vw, 380px'
+    : '(max-width: 560px) 46vw, (max-width: 900px) 31vw, (max-width: 1240px) 23vw, 270px';
+
+const baseWidths = variant === 'wide' ? [480, 960, 1600] : [320, 640];
+
+const items = await Promise.all(
+  photos.map(async (p) => {
+    const big = Math.min(1600, p.width);
+    const widths = [...new Set([...baseWidths, Math.min(960, p.width)])]
+      .filter((w) => w <= p.width)
+      .sort((a, b) => a - b);
+    const full = await getImage({ src: p.img, width: big, format: 'webp', quality: 78 });
+    return { ...p, fullUrl: full.src, widths: widths.length ? widths : [p.width] };
+  }),
+);
+---
+
+<div class:list={['grid', variant === 'wide' && 'grid--wide']} data-gallery role="list" aria-label={label}>
+  {items.map((p, i) => (
+    <a
+      class="shot"
+      role="listitem"
+      href={p.fullUrl}
+      data-lightbox
+      data-full={p.fullUrl}
+      data-alt={p.alt}
+      data-w={p.width}
+      data-h={p.height}
+      aria-label={`Открыть фото: ${p.alt}`}
+    >
+      <Image
+        src={p.img}
+        alt={p.alt}
+        widths={p.widths}
+        sizes={sizes}
+        format="webp"
+        quality={72}
+        loading={i < priority ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </a>
+  ))}
+</div>

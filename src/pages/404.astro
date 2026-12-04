@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories } from '../lib/photos';
+import { site } from '../lib/site';
+---
+
+<Base
+  title="Страница не найдена"
+  description="Такой страницы нет. Посмотрите работы мастерской или вернитесь на главную."
+  path="/404"
+  noindex
+>
+  <div class="container section">
+    <p class="eyebrow">Ошибка 404</p>
+    <h1>Такой страницы нет</h1>
+    <p class="lead">
+      Возможно, ссылка устарела. Вот куда можно перейти:
+    </p>
+    <div class="button-row" style="margin-bottom: var(--space-6)">
+      <a class="button" href="/">На главную</a>
+      <a class="button button--ghost" href="/archive/">Все работы</a>
+      <a class="button button--ghost" href={`tel:${site.phones[0].href}`}>{site.phones[0].display}</a>
+    </div>
+    <ul class="features">
+      {categories.map((c) => (
+        <li class="feature">
+          <h3><a href={`/albums/${c.slug}/`}>{c.title}</a></h3>
+          <p>{c.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+---
+import { mapEmbedUrl, mapLink, site } from '../lib/site';
+---
+
+<div class="map" data-map>
+  <div>
+    <p class="muted" style="margin-bottom: var(--space-3)">{site.address}</p>
+    <button class="button button--ghost" type="button" data-map-load>
+      Показать на карте
+    </button>
+    <p class="map__note">
+      Или <a href={mapLink} target="_blank" rel="noopener noreferrer">открыть в Яндекс.Картах</a>.
+    </p>
+  </div>
+</div>
+
+<script define:vars={{ mapUrl: mapEmbedUrl }}>
+  const map = document.querySelector('[data-map]');
+  const trigger = map?.querySelector('[data-map-load]');
+
+  if (map && trigger) {
+    trigger.addEventListener(
+      'click',
+      () => {
+        const frame = document.createElement('iframe');
+        frame.src = mapUrl;
+        frame.loading = 'lazy';
+        frame.title = 'Карта: как нас найти';
+        frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        map.replaceChildren(frame);
+      },
+      { once: true },
+    );
+  }
+</script>

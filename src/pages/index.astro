@@ -1,0 +1,195 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import workshop from '../assets/workshop.jpg';
+import { categories, coverOf, countOf, heroPhoto, totalPhotos } from '../lib/photos';
+import { site, primaryPhone } from '../lib/site';
+import { photosWord } from '../lib/format';
+
+const cards = categories.map((category) => ({
+  category,
+  cover: coverOf(category.id, category.id === 'kitchens' ? heroPhoto : undefined)!,
+  count: countOf(category.id),
+}));
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const og = await getImage({
+  src: heroPhoto.img,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+  quality: 78,
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FurnitureStore',
+  name: site.name,
+  description: `Корпусная мебель и кухни на заказ в ${site.cityIn} и городах КМВ.`,
+  url: new URL('/', origin).href,
+  telephone: primaryPhone.display,
+  email: site.email,
+  image: new URL(og.src, origin).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'ул. Парковая, 6а',
+    addressLocality: site.city,
+    addressRegion: 'Ставропольский край',
+    addressCountry: 'RU',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '19:00',
+    },
+  ],
+  foundingDate: String(site.founded),
+};
+---
+
+<Base
+  title="Кухни и корпусная мебель"
+  description={`Корпусная мебель и кухни по индивидуальным проектам в ${site.cityIn}: замер, дизайн-проект, изготовление, доставка и установка. Работы нашего цеха — ${photosWord(totalPhotos)}.`}
+  path="/"
+  ogImage={og.src}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="hero__media">
+      <Image
+        src={heroPhoto.img}
+        alt={`Кухня, изготовленная по индивидуальному проекту в ${site.cityIn}`}
+        widths={[640, 960, 1280, 1600]}
+        sizes="100vw"
+        format="webp"
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="container hero__content">
+      <h1 class="hero__title">Кухни и корпусная мебель на КМВ</h1>
+      <p class="hero__text">
+        Индивидуальный подход к каждому клиенту: замер, проект, изготовление в собственном цеху,
+        доставка и установка.
+      </p>
+      <div class="button-row">
+        <a class="button button--light" href="#works">Наши работы</a>
+        <a class="button" href={`tel:${primaryPhone.href}`}>Позвонить {primaryPhone.display}</a>
+      </div>
+      <p class="hero__meta">
+        <span>{site.addressShort}</span>
+        <span>{site.hours}</span>
+        <span>С {site.founded} года</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="works">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Каталог работ</span>
+        <h2>Что мы делаем</h2>
+        <p class="lead">
+          Девять направлений — от кухонь и шкафов-купе до торгового оборудования.
+          В каждом разделе фото изделий, сделанных по индивидуальным заказам.
+        </p>
+      </div>
+
+      <div class="cards">
+        {cards.map(({ category, cover, count }, i) => (
+          <CategoryCard category={category} cover={cover} count={count} priority={i < 3} />
+        ))}
+      </div>
+
+      <p class="muted" style="margin-top: var(--space-5)">
+        Всего в архиве {photosWord(totalPhotos)} — <a href="/archive/">посмотреть все работы</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container split">
+      <div class="split__media">
+        <Image
+          src={workshop}
+          alt="Наш мебельный цех"
+          widths={[480, 720, 960, 1198]}
+          sizes="(max-width: 860px) 92vw, 46vw"
+          format="webp"
+          quality={74}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div>
+        <span class="eyebrow">О нас</span>
+        <h2>Свой цех, свои мастера</h2>
+        {site.about.map((paragraph) => <p set:html={paragraph} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="advantages">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Почему мы</span>
+        <h2>Наши преимущества</h2>
+        <p class="lead">{site.advantages.intro}</p>
+      </div>
+
+      <ul class="features">
+        {site.advantages.items.map((item, i) => (
+          <li class="feature">
+            <span class="feature__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Контакты</span>
+        <h2>Приезжайте в цех</h2>
+      </div>
+
+      <div class="contacts">
+        <ul class="contact-list">
+          <li class="contact-item">
+            <span class="contact-item__label">Адрес</span>
+            <span class="contact-item__value">{site.address}</span>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__label">Телефоны</span>
+            <span class="contact-item__value phone-list">
+              {site.phones.map((p) => (
+                <a href={`tel:${p.href}`}>{p.display}</a>
+              ))}
+            </span>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__label">Почта</span>
+            <span class="contact-item__value"><a href={`mailto:${site.email}`}>{site.email}</a></span>
+          </li>
+          <li class="contact-item">
+            <span class="contact-item__label">Часы работы</span>
+            <span class="contact-item__value">{site.hours}</span>
+          </li>
+        </ul>
+
+        <MapEmbed />
+      </div>
+    </div>
+  </section>
+</Base>
