@@ -887,8 +887,223 @@ li + li {
 }
 
 .lightbox__close {
-  position: absolute;
-  top: -0.5rem;
-  right: 0;
-  transform: translateY(-100%);
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top, 0.75rem));
+  right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
+  z-index: 3;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgb(20 16 14 / 60%);
+  backdrop-filter: blur(6px);
+  border-color: rgb(255 255 255 / 35%);
 }
+
+@media (min-width: 720px) {
+  .lightbox__close {
+    top: max(1.25rem, env(safe-area-inset-top, 1.25rem));
+    right: max(1.25rem, env(safe-area-inset-right, 1.25rem));
+  }
+}
+
+/* ---------- телефон: шапка, первый экран, панель звонка ---------- */
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (max-width: 719px) {
+  .site-header__inner {
+    min-height: 3.5rem;
+    gap: var(--space-2);
+  }
+
+  .brand__name {
+    font-size: 1.15rem;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+  }
+
+  .nav {
+    gap: 0 0.85rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    padding-block: 0.55rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 66vh;
+  }
+
+  .hero__title {
+    font-size: clamp(1.65rem, 1.2rem + 4vw, 2.3rem);
+  }
+
+  .hero__meta {
+    font-size: 0.82rem;
+  }
+
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.callbar {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .callbar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--paper) 93%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+
+  .callbar__primary,
+  .callbar__secondary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.85rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .callbar__primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .callbar__secondary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .callbar svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* ---------- архив: липкая навигация по разделам ---------- */
+
+.archive-nav {
+  position: sticky;
+  top: 3.6rem;
+  z-index: 30;
+  margin-bottom: var(--space-5);
+  padding-block: 0.6rem;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 720px) {
+  .archive-nav {
+    top: 4.3rem;
+  }
+}
+
+.archive-nav .button-row {
+  gap: var(--space-2);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.15rem;
+}
+
+.archive-nav .button-row::-webkit-scrollbar {
+  display: none;
+}
+
+.archive-nav .button {
+  flex: 0 0 auto;
+  padding: 0.45em 1em;
+  font-size: 0.88rem;
+}
+
+/* ---------- поделиться ---------- */
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45em 1.1em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.share-button:hover {
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.share-button svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* ---------- ссылка «наверх» ---------- */
+
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: var(--space-6);
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.to-top:hover {
+  color: var(--accent);
+}
+

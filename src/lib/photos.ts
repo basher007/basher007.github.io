@@ -22,6 +22,7 @@ export type Photo = {
   score: number;
   n: number;
   alt: string;
+  caption: string;
   img: any;
 };
 
@@ -39,7 +40,7 @@ const modules = import.meta.glob('../assets/photos/*/*.jpg', {
   import: 'default',
 }) as Record<string, any>;
 
-type Curation = { file: string; featured?: boolean; score?: number; date?: string };
+type Curation = { file: string; featured?: boolean; score?: number; date?: string; caption?: string };
 
 const curation = new Map<string, Curation>(
   (curationRaw as Curation[]).map((item) => [item.file, item]),
@@ -59,6 +60,10 @@ export const photos: Photo[] = Object.entries(modules)
     const n = (counters.get(category) ?? 0) + 1;
     counters.set(category, n);
 
+    const caption = known?.caption?.trim() ?? '';
+    const year = date ? date.slice(0, 4) : '';
+    const fallbackAlt = `${title} на заказ${year ? `, ${year} год` : ''} — фото ${n}`;
+
     return {
       category,
       file,
@@ -68,7 +73,8 @@ export const photos: Photo[] = Object.entries(modules)
       featured: known ? Boolean(known.featured) : true,
       score: known?.score ?? 0.5,
       n,
-      alt: `${title} на заказ — фото ${n}`,
+      caption,
+      alt: caption || fallbackAlt,
       img,
     } satisfies Photo;
   })

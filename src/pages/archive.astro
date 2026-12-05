@@ -53,13 +53,35 @@ const jsonLd = {
         заказам. Нажмите на снимок, чтобы открыть его крупно.
       </p>
 
-      <nav class="button-row" aria-label="Разделы архива">
+      <div class="page-head__actions">
+        <button
+          class="share-button"
+          type="button"
+          data-share
+          data-title={`Все работы мастерской «${site.name}»`}
+          data-url={new URL('/archive/', origin).href}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12M12 3l4 4M12 3 8 7" />
+            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+          </svg>
+          <span data-share-label>Поделиться</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="archive-nav" aria-label="Разделы архива">
+    <div class="container">
+      <div class="button-row">
         {categories.map((c) => (
           <a class="button button--ghost" href={`#${c.slug}`}>{c.title}</a>
         ))}
-      </nav>
+      </div>
     </div>
+  </nav>
 
+  <div class="container">
     {groups.map(({ category, photos }) => (
       <section class="group" id={category.slug}>
         <div class="group__head">
@@ -75,5 +97,7 @@ const jsonLd = {
         </p>
       </section>
     ))}
+
+    <a class="to-top" href="#main">↑ Наверх</a>
   </div>
 </Base>

@@ -60,7 +60,7 @@ if (dialog instanceof HTMLDialogElement && typeof dialog.showModal === 'function
 
     items = links.map((el) => ({
       full: el.dataset.full || el.getAttribute('href') || '',
-      alt: el.dataset.alt || '',
+      alt: el.dataset.caption || el.dataset.alt || '',
       w: Number(el.dataset.w) || 0,
       h: Number(el.dataset.h) || 0,
     }));

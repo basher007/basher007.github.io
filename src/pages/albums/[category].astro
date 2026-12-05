@@ -77,6 +77,22 @@ const jsonLd = [
         <span>Показаны {featured.length} избранных работ</span>
         <span>Изготовление по индивидуальным проектам</span>
       </p>
+
+      <div class="page-head__actions">
+        <button
+          class="share-button"
+          type="button"
+          data-share
+          data-title={`${category.title} — мастерская «${site.name}»`}
+          data-url={canonical}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12M12 3l4 4M12 3 8 7" />
+            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+          </svg>
+          <span data-share-label>Поделиться</span>
+        </button>
+      </div>
     </div>
 
     <PhotoGrid photos={featured} variant="wide" priority={2} label={`${category.title}: избранные работы`} />
@@ -111,5 +127,7 @@ const jsonLd = [
         <a class="button button--ghost" href="/#contacts">Контакты и адрес</a>
       </div>
     </section>
+
+    <a class="to-top" href="#main">↑ Наверх</a>
   </div>
 </Base>
