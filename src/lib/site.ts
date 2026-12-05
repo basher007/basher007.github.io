@@ -24,11 +24,14 @@ export const site = siteRaw as Site;
 
 export const primaryPhone = site.phones[0];
 
+/**
+ * Официальный виджет Яндекс.Карт (iframe). Ключ API не нужен — в отличие от
+ * JS API 2.1, который с 2019 года без ключа не обслуживается.
+ */
 export const mapEmbedUrl = (() => {
   const { lat, lon } = site.geo;
-  const d = 0.02;
-  const bbox = [lon - d, lat - d / 1.6, lon + d, lat + d / 1.6].map((v) => v.toFixed(5)).join(',');
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+  const ll = `${lon}%2C${lat}`;
+  return `https://yandex.ru/map-widget/v1/?ll=${ll}&z=16&pt=${lon}%2C${lat}%2Cpm2rdm&l=map`;
 })();
 
 export const mapLink = `https://yandex.ru/maps/?pt=${site.geo.lon},${site.geo.lat}&z=16&l=map`;

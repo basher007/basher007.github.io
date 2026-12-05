@@ -641,14 +641,11 @@ li + li {
 
 .map {
   position: relative;
-  min-height: 320px;
+  min-height: clamp(300px, 42vh, 440px);
   border-radius: var(--radius-l);
   overflow: hidden;
-  background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%23e6dfd5' d='M0 0h24v24H0z'/%3E%3C/svg%3E");
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: var(--space-5);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-s);
 }
 
 .map iframe {
