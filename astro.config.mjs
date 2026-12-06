@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://basher007.github.io',
+  site: 'https://xn--90abjb4abb6k.xn--p1ai',
   build: {
     format: 'directory',
     inlineStylesheets: 'auto',
